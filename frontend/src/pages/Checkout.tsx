@@ -485,7 +485,7 @@ const OrderReview: React.FC<{
                 </div>
                 <div className="ml-auto text-right">
                   <p className="text-sm font-medium text-charcoal-900">
-                    ¥{item.line_total.toFixed(2)}
+                    Rs. {item.line_total.toFixed(2)}
                   </p>
                 </div>
               </div>
@@ -498,21 +498,21 @@ const OrderReview: React.FC<{
           <div className="space-y-3">
             <div className="flex justify-between text-sm text-charcoal-600">
               <span>Subtotal</span>
-              <span>¥{summary.subtotal.toFixed(2)}</span>
+              <span>Rs. {summary.subtotal.toFixed(2)}</span>
             </div>
             <div className="flex justify-between text-sm text-charcoal-600">
               <span>Delivery</span>
-              <span>¥0.00</span>
+              <span>Rs. 0</span>
             </div>
             {couponCode && (
               <div className="flex justify-between text-sm text-charcoal-600">
                 <span>Coupon Discount</span>
-                <span>-¥0.00</span>
+                <span>-Rs. 0</span>
               </div>
             )}
             <div className="flex justify-between items-baseline border-t border-neutral-border pt-4 mb-4">
               <span className="text-lg font-medium text-charcoal-900">Total</span>
-              <span className="text-lg font-medium text-automotive-red">¥{summary.subtotal.toFixed(2)}</span>
+              <span className="text-lg font-medium text-automotive-red">Rs. {summary.subtotal.toFixed(2)}</span>
             </div>
           </div>
         </div>

@@ -97,7 +97,7 @@ export const AdminDashboard: React.FC = () => {
           />
           <StatsCard
             title="Total Revenue"
-            value={stats?.total_revenue_formatted || '¥0.00'}
+            value={stats?.total_revenue_formatted || 'Rs. 0'}
             icon={<DollarSign className="h-6 w-6 text-automotive-red" />}
             bgClass="bg-red-50"
           />
@@ -246,7 +246,7 @@ const OrderSummaryCard: React.FC<{ order: any }> = ({ order }) => {
         <p className="text-xs text-charcoal-500">{order.created_at_formatted}</p>
       </div>
       <div className="text-right">
-        <p className="text-sm font-medium text-charcoal-900">¥{order.total_amount.toFixed(2)}</p>
+        <p className="text-sm font-medium text-charcoal-900">Rs. {order.total_amount.toFixed(2)}</p>
         <span className="px-2 py-0.5 rounded text-xs font-medium bg-green-100 text-green-800">
           {order.status.toUpperCase()}
         </span>
@@ -270,7 +270,7 @@ const ProductSummaryCard: React.FC<{ product: any }> = ({ product }) => {
         <p className="text-xs text-charcoal-500">SKU: {product.sku}</p>
       </div>
       <div className="text-right">
-        <p className="text-sm font-medium text-charcoal-900">¥{product.effective_price.toFixed(2)}</p>
+        <p className="text-sm font-medium text-charcoal-900">Rs. {product.effective_price.toFixed(2)}</p>
         <span className="px-2 py-0.5 rounded text-xs font-medium bg-blue-100 text-blue-800">
           {product.stock_quantity} in stock
         </span>

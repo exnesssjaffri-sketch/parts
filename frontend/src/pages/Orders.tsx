@@ -149,7 +149,7 @@ const OrderCard: React.FC<{ order: Order }> = ({ order }) => {
           <div>
             <p className="text-sm text-charcoal-600">Total</p>
             <p className="text-charcoal-900 font-medium text-automotive-red">
-              ¥{order.total_amount.toFixed(2)}
+              Rs. {order.total_amount.toFixed(2)}
             </p>
           </div>
           <div>

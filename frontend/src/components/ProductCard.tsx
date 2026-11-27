@@ -64,11 +64,11 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, className = '
           {/* Price */}
           <div className="mt-3 flex items-baseline space-x-3">
             <span className="text-xl font-bold text-automotive-red">
-              ¥{price.toFixed(2)}
+              Rs. {price.toFixed(2)}
             </span>
             {compareAtPrice && (
               <span className="text-sm text-charcoal-400 line-through">
-                ¥{compareAtPrice.toFixed(2)}
+                Rs. {compareAtPrice.toFixed(2)}
               </span>
             )}
           </div>

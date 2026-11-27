@@ -180,7 +180,7 @@ export const AdminCoupons: React.FC = () => {
                         {coupon.discount_type === 'percentage' ? 'Percentage' : 'Fixed Amount'}
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap text-sm text-charcoal-900">
-                        {coupon.discount_type === 'percentage' ? `${coupon.discount_value}%` : `¥${coupon.discount_value}`}
+                        {coupon.discount_type === 'percentage' ? `${coupon.discount_value}%` : `Rs. ${coupon.discount_value}`}
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap text-sm text-charcoal-900">
                         {coupon.usage_count || 0}/{coupon.usage_limit || 'Unlimited'}

@@ -43,7 +43,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   }, [refreshUser]);
 
   useEffect(() => {
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event: any, session: any) => {
       if (session) {
         refreshUser();
       }
@@ -61,8 +61,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     const res = await api.login({ email, password });
     if (res.mfa_required) {
       setMfaRequired(true);
-      setMfaEmail(email);
-      setMfaPassword(password);
+      sessionStorage.setItem('mfa_token', (res as any).mfa_token || '');
       return;
     }
     setUser(res.user);

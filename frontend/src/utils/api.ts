@@ -134,7 +134,7 @@ export const api = {
       method: 'POST',
       body: JSON.stringify({ code }),
     }),
-  challengeMFA: (data: { email: string; password: string; code: string }) =>
+  challengeMFA: (data: { mfa_token: string; code: string }) =>
     request<{ success: boolean; message: string; user: User; mfa_required?: boolean }>('/auth/mfa/challenge', {
       method: 'POST',
       body: JSON.stringify(data),

@@ -1,10 +1,8 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { useAuth } from '../context/AuthContext';
 import { api } from '../utils/api';
 
 export const MFALogin: React.FC = () => {
-  const { user, mfaEmail, mfaPassword } = useAuth();
   const navigate = useNavigate();
   const [code, setCode] = useState('');
   const [error, setError] = useState<string | null>(null);
@@ -19,11 +17,10 @@ export const MFALogin: React.FC = () => {
     try {
       setLoading(true);
       setError(null);
-      const email = mfaEmail || user?.email || '';
-      const password = mfaPassword || '';
-
-      const res = await api.challengeMFA({ email, password, code });
+      const mfaToken = sessionStorage.getItem('mfa_token') || '';
+      const res = await api.challengeMFA({ mfa_token: mfaToken, code });
       if (res.success) {
+        sessionStorage.removeItem('mfa_token');
         navigate('/', { replace: true });
       }
     } catch (err: any) {

@@ -140,15 +140,15 @@ export const ProductDetail: React.FC = () => {
             {/* Price */}
             <div className="flex items-baseline space-x-4 mb-4">
               <span className="text-3xl font-bold text-automotive-red">
-                ¥{product.effective_price.toFixed(2)}
+                Rs. {product.effective_price.toFixed(2)}
               </span>
               {product.price > product.effective_price && (
                 <span className="text-lg text-charcoal-400 line-through">
-                  ¥{product.price.toFixed(2)}
+                  Rs. {product.price.toFixed(2)}
                 </span>
               )}
               <span className="text-sm text-charcoal-500">
-                Save ¥{(product.price - product.effective_price).toFixed(2)} ({product.discount_percent}%)
+                Save Rs. {(product.price - product.effective_price).toFixed(2)} ({product.discount_percent}%)
               </span>
             </div>
 

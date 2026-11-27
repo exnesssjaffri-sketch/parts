@@ -230,7 +230,7 @@ export const AdminProducts: React.FC = () => {
                       <td className="px-6 py-4 whitespace-nowrap text-sm text-charcoal-900">{product.sku}</td>
                       <td className="px-6 py-4 whitespace-nowrap text-sm text-charcoal-900">{product.category_slug}</td>
                       <td className="px-6 py-4 whitespace-nowraw text-sm text-charcoal-900">{product.brand_name}</td>
-                      <td className="px-6 py-4 whitespace-nowrap text-sm text-charcoal-900">¥{product.effective_price.toFixed(2)}</td>
+                      <td className="px-6 py-4 whitespace-nowrap text-sm text-charcoal-900">Rs. {product.effective_price.toFixed(2)}</td>
                       <td className="px-6 py-4 whitespace-nowrap">
                         <span className={`px-2 py-0.5 rounded text-xs font-medium ${
                           product.stock_quantity > 0

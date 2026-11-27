@@ -137,21 +137,21 @@ export const OrderDetail: React.FC = () => {
           <div className="space-y-3">
             <div className="flex justify-between text-sm text-charcoal-600">
               <span>Subtotal</span>
-              <span>¥{order.subtotal.toFixed(2)}</span>
+              <span>Rs. {order.subtotal.toFixed(2)}</span>
             </div>
             <div className="flex justify-between text-sm text-charcoal-600">
               <span>Delivery</span>
-              <span>¥{order.delivery_charge.toFixed(2)}</span>
+              <span>Rs. {order.delivery_charge.toFixed(2)}</span>
             </div>
             {order.discount_amount > 0 && (
               <div className="flex justify-between text-sm text-charcoal-600">
                 <span>Discount</span>
-                <span>-¥{order.discount_amount.toFixed(2)}</span>
+                <span>-Rs. {order.discount_amount.toFixed(2)}</span>
               </div>
             )}
             <div className="flex justify-between items-baseline border-t border-neutral-border pt-4 mb-4">
               <span className="text-lg font-medium text-charcoal-900">Total</span>
-              <span className="text-lg font-medium text-automotive-red">¥{order.total_amount.toFixed(2)}</span>
+              <span className="text-lg font-medium text-automotive-red">Rs. {order.total_amount.toFixed(2)}</span>
             </div>
           </div>
         </div>
@@ -188,7 +188,7 @@ const OrderItemCard: React.FC<{ item: any }> = ({ item }) => {
       </div>
       <div className="ml-auto text-right">
         <p className="text-sm font-medium text-charcoal-900">
-          ¥{item.line_total.toFixed(2)}
+          Rs. {item.line_total.toFixed(2)}
         </p>
       </div>
     </div>

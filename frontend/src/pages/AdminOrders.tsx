@@ -242,7 +242,7 @@ export const AdminOrders: React.FC = () => {
                         {order.created_at_formatted}
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap text-sm text-charcoal-900">
-                        ¥{order.total_amount.toFixed(2)}
+                        Rs. {order.total_amount.toFixed(2)}
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap">
                         <span className={`px-2 py-0.5 rounded text-xs font-medium ${statusClass[order.status]}`}>

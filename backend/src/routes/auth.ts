@@ -5,6 +5,8 @@ import { z } from 'zod';
 import { hashPassword, verifyPassword, createSession, getSession, deleteSession, getUserByEmail, getUserById, createUser, updateUserProfile, changePassword, generateMFASecret, generateMFAQRCodeURI, verifyMFACode, enableMFA, verifyAndEnableMFA, disableMFA, requireMFAForAction } from '../auth/index.js';
 import { config } from '../config/index.js';
 
+const pendingMfaChallenges = new Map<string, { userId: number; expires: number }>();
+
 const router = Router();
 
 const registerSchema = z.object({
@@ -12,7 +14,7 @@ const registerSchema = z.object({
   password: z.string().min(8).max(128),
   first_name: z.string().min(1).max(50),
   last_name: z.string().min(1).max(50),
-  phone: z.string().min(10).max(20).optional(),
+  phone: z.string().regex(/^(\+?923\d{9}|03\d{9})$/, 'Invalid Pakistani mobile number').optional(),
 });
 
 const loginSchema = z.object({
@@ -23,7 +25,7 @@ const loginSchema = z.object({
 const updateProfileSchema = z.object({
   first_name: z.string().min(1).max(50).optional(),
   last_name: z.string().min(1).max(50).optional(),
-  phone: z.string().max(20).optional(),
+  phone: z.string().regex(/^(\+?923\d{9}|03\d{9})$/, 'Invalid Pakistani mobile number').optional(),
 });
 
 const changePasswordSchema = z.object({
@@ -99,6 +101,20 @@ router.post('/login', rateLimit, validateBody(loginSchema), async (req: Request,
       return res.status(401).json({ error: 'Unauthorized', message: 'Invalid email or password' });
     }
 
+    const mfaEnabled = user.mfa_verified === 1;
+
+    if (mfaEnabled) {
+      const challengeToken = Math.random().toString(36).substring(2) + Date.now().toString(36);
+      pendingMfaChallenges.set(challengeToken, { userId: user.id, expires: Date.now() + 5 * 60 * 1000 });
+      return res.json({
+        success: true,
+        message: 'MFA required',
+        mfa_required: true,
+        mfa_token: challengeToken,
+        user: null,
+      });
+    }
+
     const token = createSession(user);
 
     res.cookie('session_token', token, {
@@ -108,11 +124,10 @@ router.post('/login', rateLimit, validateBody(loginSchema), async (req: Request,
       maxAge: config.security.tokenTtl * 1000,
     });
 
-    const mfaEnabled = user.mfa_verified === 1;
     res.json({
       success: true,
       message: 'Login successful',
-      mfa_required: mfaEnabled,
+      mfa_required: false,
       user: {
         id: user.id,
         email: user.email,
@@ -322,39 +337,33 @@ router.get('/mfa/status', authRequired, async (req: Request, res: Response) => {
 // POST /api/auth/mfa/challenge - Challenge for MFA (during login)
 router.post('/mfa/challenge', rateLimit, async (req: Request, res: Response) => {
   try {
-    const { email, password, code } = req.body;
-    if (!email || !password || !code) {
-      return res.status(400).json({ error: 'Bad Request', message: 'Email, password, and MFA code are required' });
+    const { mfa_token, code } = req.body;
+    if (!mfa_token || !code) {
+      return res.status(400).json({ error: 'Bad Request', message: 'MFA token and code are required' });
     }
 
-    const user = getUserByEmail(email);
+    const challenge = pendingMfaChallenges.get(mfa_token);
+    if (!challenge || challenge.expires < Date.now()) {
+      pendingMfaChallenges.delete(mfa_token);
+      return res.status(401).json({ error: 'Unauthorized', message: 'MFA challenge expired or invalid' });
+    }
+
+    const user = getUserById(challenge.userId);
     if (!user) {
-      return res.status(401).json({ error: 'Unauthorized', message: 'Invalid credentials' });
-    }
-
-    const userRecord = qGet('SELECT password_hash FROM users WHERE id = ?', [user.id]) as { password_hash: string } | null;
-    if (!userRecord || !verifyPassword(password, userRecord.password_hash)) {
+      pendingMfaChallenges.delete(mfa_token);
       return res.status(401).json({ error: 'Unauthorized', message: 'Invalid credentials' });
     }
 
     if (!user.mfa_secret || user.mfa_verified !== 1) {
-      return res.json({
-        success: true,
-        mfa_required: false,
-        user: {
-          id: user.id,
-          email: user.email,
-          first_name: user.first_name,
-          last_name: user.last_name,
-          phone: user.phone,
-          is_admin: user.is_admin === 1,
-        },
-      });
+      pendingMfaChallenges.delete(mfa_token);
+      return res.status(400).json({ error: 'Bad Request', message: 'MFA not enabled' });
     }
 
     if (!verifyMFACode(user.mfa_secret, code)) {
       return res.status(401).json({ error: 'Unauthorized', message: 'Invalid MFA code' });
     }
+
+    pendingMfaChallenges.delete(mfa_token);
 
     const token = createSession(user);
     res.cookie('session_token', token, {

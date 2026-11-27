@@ -180,7 +180,7 @@ export const AdminCustomers: React.FC = () => {
                       <td className="px-6 py-4 whitespace-nowrap text-sm text-charcoal-900">{customer.email}</td>
                       <td className="px-6 py-4 whitespace-nowrap text-sm text-charcoal-900">{customer.phone || 'N/A'}</td>
                       <td className="px-6 py-4 whitespace-nowrap text-sm text-charcoal-900">{customer.orders_count || 0}</td>
-                      <td className="px-6 py-4 whitespace-nowrap text-sm text-charcoal-900">¥{(customer.total_spent || 0).toFixed(2)}</td>
+                      <td className="px-6 py-4 whitespace-nowrap text-sm text-charcoal-900">Rs. {(customer.total_spent || 0).toFixed(2)}</td>
                       <td className="px-6 py-4 whitespace-nowrap text-sm text-charcoal-900">{customer.created_at_formatted}</td>
                       <td className="px-6 py-4 whitespace-nowrap text-sm font-medium">
                         <Link
